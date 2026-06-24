@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interview Assistant</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="titlebar">
+        <div>
+          <p class="eyebrow">Local first</p>
+          <h1>Interview Assistant</h1>
+        </div>
+        <div class="window-actions">
+          <button class="icon-button" id="clickthroughButton" title="Toggle click-through">Pointer</button>
+          <button class="icon-button" id="minimizeButton" title="Minimize">Min</button>
+          <button class="icon-button danger" id="closeButton" title="Close">Close</button>
+        </div>
+      </header>
+
+      <section class="setup" id="setupPanel">
+        <div class="section-heading">
+          <h2>New Session</h2>
+          <p>Upload context or skip either file. Data stays encrypted locally.</p>
+        </div>
+        <div class="upload-grid">
+          <div class="upload-box">
+            <span>Resume/CV</span>
+            <strong id="resumeName">Not uploaded</strong>
+            <button id="resumeButton">Upload PDF/Text</button>
+          </div>
+          <div class="upload-box">
+            <span>Job Description</span>
+            <strong id="jobName">Not uploaded</strong>
+            <button id="jobButton">Upload PDF/Text</button>
+          </div>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="autoDeleteInput" />
+          <span>Auto-delete session data when closing this session</span>
+        </label>
+        <button class="primary" id="startSessionButton">Start Session</button>
+      </section>
+
+      <section class="workspace hidden" id="workspacePanel">
+        <nav class="toolbar">
+          <div class="segmented" role="tablist" aria-label="Mode">
+            <button class="active" data-mode="quick">Quick</button>
+            <button data-mode="detailed">Detailed STAR</button>
+          </div>
+          <label class="range-label">
+            Opacity
+            <input type="range" min="18" max="100" value="92" id="opacityInput" />
+          </label>
+          <label class="range-label">
+            Length
+            <input type="range" min="1" max="3" value="2" id="lengthInput" />
+          </label>
+          <div class="status-dot" id="statusDot" title="AI status"></div>
+        </nav>
+
+        <div class="content-grid">
+          <section class="panel live-panel">
+            <div class="section-heading compact">
+              <h2>Live Answer</h2>
+              <p id="engineStatus">Ready. Ctrl+Shift+R records, Ctrl+Shift+S captures.</p>
+            </div>
+            <textarea id="questionInput" placeholder="Transcript or pasted interviewer question appears here."></textarea>
+            <div class="button-row">
+              <button class="primary" id="recordButton">Start Recording</button>
+              <button id="answerButton">Generate Answer</button>
+              <button id="speakButton">Read Aloud</button>
+            </div>
+            <article class="answer-output" id="answerOutput">Start a session, record a question, or paste one here.</article>
+          </section>
+
+          <aside class="panel cheat-panel">
+            <div class="section-heading compact">
+              <h2>Cheat Sheet</h2>
+              <p>Key reminders from resume and job context.</p>
+            </div>
+            <ul id="notesList"></ul>
+          </aside>
+
+          <section class="panel screenshot-panel">
+            <div class="section-heading compact">
+              <h2>Screenshot</h2>
+              <p>Capture prompts or diagrams without including this overlay.</p>
+            </div>
+            <button id="screenshotButton">Capture Screenshot</button>
+            <textarea id="screenshotText" placeholder="OCR text from screenshot appears here."></textarea>
+            <button id="screenshotAnswerButton">Suggest Response</button>
+          </section>
+
+          <section class="panel practice-panel">
+            <div class="section-heading compact">
+              <h2>Practice</h2>
+              <p>Simulated Q&A using uploaded context.</p>
+            </div>
+            <button id="practiceQuestionButton">Ask Practice Question</button>
+            <strong id="practiceQuestion"></strong>
+            <textarea id="practiceAnswer" placeholder="Type your practice answer."></textarea>
+            <button id="practiceFeedbackButton">Get Feedback</button>
+            <ul id="practiceFeedback"></ul>
+          </section>
+
+          <section class="panel analytics-panel">
+            <div class="section-heading compact">
+              <h2>Analytics</h2>
+              <p>Post-interview summary and exports.</p>
+            </div>
+            <div id="analyticsOutput">No answers yet.</div>
+            <div class="button-row">
+              <button id="refreshAnalyticsButton">Refresh</button>
+              <button id="exportButton">Export Transcript</button>
+              <button class="danger" id="deleteSessionButton">Delete Session</button>
+            </div>
+          </section>
+
+          <section class="panel settings-panel">
+            <div class="section-heading compact">
+              <h2>Hotkeys</h2>
+              <p>Use Electron accelerators such as CommandOrControl+Shift+R.</p>
+            </div>
+            <div class="hotkey-grid">
+              <label>Record <input id="recordHotkey" value="CommandOrControl+Shift+R" /></label>
+              <label>Screenshot <input id="screenshotHotkey" value="CommandOrControl+Shift+S" /></label>
+              <label>Opacity <input id="opacityHotkey" value="CommandOrControl+Shift+T" /></label>
+              <label>Pointer <input id="pointerHotkey" value="CommandOrControl+Shift+X" /></label>
+            </div>
+            <button id="saveHotkeysButton">Save Hotkeys</button>
+          </section>
+
+          <section class="panel tools-panel">
+            <div class="section-heading compact">
+              <h2>Local Tools</h2>
+              <p>Free engines detected on this machine.</p>
+            </div>
+            <div class="tool-grid" id="toolStatus"></div>
+            <button id="refreshToolsButton">Refresh Tools</button>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "interview-assistant",
+  "version": "0.1.0",
+  "description": "Discreet cross-platform desktop interview assistant with local-first AI adapters.",
+  "main": "src/main/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "check": "node scripts/check.js"
+  },
+  "keywords": [
+    "electron",
+    "interview",
+    "whisper",
+    "tesseract",
+    "local-ai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.7.7"
+  }
+}
